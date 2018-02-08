@@ -6,6 +6,11 @@
 - https
 
 # 2. 概要
+## 2.1 socket接口
+(TODO)
+
+## 2.2 epoll
+(TODO)
 
 # 3. 参考
 [tinyhttpd解析](https://github.com/EZLippi/Tinyhttpd)
