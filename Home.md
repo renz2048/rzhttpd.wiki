@@ -38,3 +38,8 @@
 [一个稍微复杂的web server](https://github.com/cesanta/mongoose)
 
 [nweb(google pdf版)](https://drive.google.com/file/d/0B3msld7qnNOhN1NXaFIwSFU2Mjg/view) | [nweb github版](https://github.com/ankushagarwal/nweb)
+
+# 4. 实验环境
+Ubuntu 17.10 server 2
+
+Ubuntu 17.10 server 3
