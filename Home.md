@@ -43,3 +43,105 @@
 Ubuntu 17.10 server 2
 
 Ubuntu 17.10 server 3
+
+# 5. 设计
+服务端监听
+
+startup
+  socket
+  setsockopt
+  bind
+  getsockname
+  listen
+accept
+accept_request
+
+```
+httpd = socket(PF_INET, SOCK_STREAM, 0);
+```
+
+# 6. socket编程
+## socket
+```
+#include <sys/types.h>
+#include <sys/socket.h>
+int socket(int domain, int type, int protocol);
+domain:
+    Name                 Purpose                          Man page
+    PF_UNIX, PF_LOCAL    Local communication              unix(7)
+    PF_INET              IPv4 Internet protocols          ip(7)
+    PF_INET6             IPv6 Internet protocols
+    PF_IPX               IPX - Novell protocols
+    PF_NETLINK           Kernel user interface device      netlink(7)
+    PF_X25               ITU-T X.25 / ISO-8208 protocol    x25(7)
+    PF_AX25              Amateur radio AX.25 protocol
+    PF_ATMPVC            Access to raw ATM PVCs
+    PF_APPLETALK         Appletalk                         ddp(7)
+    PF_PACKET            Low level packet interface        packet(7)
+
+type:
+    SOCK_STREAM:Provides sequenced, reliable, two-way, connection-based byte streams.An out-of-band data transmission mechanism may be supported.
+```
+## bind
+```
+    /*
+     * int bind(int sockfd, struct sockaddr *my_addr, socklen_t addrlen);
+     * struct sockaddr_in {
+     *     short             sin_family;    //e.g. AF_INET
+     *     unsigned short    sin_port;      //e.g. htons(3490)
+     *     struct in_addr    sin_addr;      //see struct in_addr, below
+     *     char              sin_zero[8];   //zero this if you want to
+     * };
+     *
+     * struct in_addr {
+     *     unsigned long s_addr;    //load with inet_aton()
+     * };
+     */
+```
+## accept
+
+## stat
+```
+       The following mask values are defined for the file type of the st_mode field:
+
+           S_IFMT     0170000   bit mask for the file type bit field
+
+           S_IFSOCK   0140000   socket
+           S_IFLNK    0120000   symbolic link
+           S_IFREG    0100000   regular file
+           S_IFBLK    0060000   block device
+           S_IFDIR    0040000   directory
+           S_IFCHR    0020000   character device
+           S_IFIFO    0010000   FIFO
+
+       Thus, to test for a regular file (for example), one could write:
+
+           stat(pathname, &sb);
+           if ((sb.st_mode & S_IFMT) == S_IFREG) {
+               /* Handle regular file */
+           }
+
+       Because  tests  of  the above form are common, additional macros are defined by POSIX to allow the test of the
+       file type in st_mode to be written more concisely:
+
+           S_ISREG(m)  is it a regular file?
+
+           S_ISDIR(m)  directory?
+
+           S_ISCHR(m)  character device?
+
+           S_ISBLK(m)  block device?
+
+           S_ISFIFO(m) FIFO (named pipe)?
+
+           S_ISLNK(m)  symbolic link?  (Not in POSIX.1-1996.)
+
+           S_ISSOCK(m) socket?  (Not in POSIX.1-1996.)
+
+       The preceding code snippet could thus be rewritten as:
+
+           stat(pathname, &sb);
+           if (S_ISREG(sb.st_mode)) {
+               /* Handle regular file */
+           }
+```
