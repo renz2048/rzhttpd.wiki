@@ -31,6 +31,8 @@
 
 [IO多路复用之epoll总结](https://www.cnblogs.com/Anker/archive/2013/08/17/3263780.html)
 
+[epoll详解](http://blog.csdn.net/xiajun07061225/article/details/9250579)
+
 [rfc2616](https://tools.ietf.org/html/rfc2616) | [rfc7230](https://tools.ietf.org/html/rfc7230) | [rfc7231](https://tools.ietf.org/html/rfc7231) | [rfc7232](https://tools.ietf.org/html/rfc7232) | [rfc7233](https://tools.ietf.org/html/rfc7233) | [rfc7234](https://tools.ietf.org/html/rfc7234) | [rfc7235](https://tools.ietf.org/html/rfc7235)
 
 [HTTP Made Really Easy](http://www.jmarshall.com/easy/http/)
